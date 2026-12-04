@@ -1,0 +1,8 @@
+[package]
+name = "tailnet-shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "The setup shell of a device that joins a tailnet by itself: Wi-Fi, hostname, Tailscale login and status on a serial console, with room for the device's own commands"
+
+[dependencies]

@@ -1,0 +1,37 @@
+[build]
+target = "xtensa-esp32s3-espidf"
+
+[target.xtensa-esp32s3-espidf]
+linker = "ldproxy"
+runner = "espflash flash --monitor --port /dev/ttyACM0 --flash-size 8mb --partition-table partitions.csv"
+# -s32c1i: no hardware compare-and-swap in Rust code. On the ESP32-S3 the
+# S32C1I instruction is not atomic between the two cores when its word is in
+# PSRAM, and Rust's Mutex, Condvar and Arc put such words on the heap, which
+# is in PSRAM here. Measured on a XIAO ESP32S3 (2026-11-13): a spin lock made
+# of compare_exchange lost 151319 of 4000000 increments with its word in
+# PSRAM and none in internal RAM; the firmware panicked in FreeRTOS (a mutex
+# given by a task that does not hold it) within 100 bridge connections.
+# Without the feature the atomics are calls to ESP-IDF's __atomic_*
+# functions, which take a lock for external RAM (what ESP-IDF does for C with
+# CONFIG_STDATOMIC_S32C1I_SPIRAM_WORKAROUND): no loss in the same test, and
+# 600 connections without a panic. rustc warns that the feature is unstable.
+rustflags = ["--cfg", "espidf_time64", "-C", "target-feature=-s32c1i"]
+
+# The XIAO ESP32C3: build with `--target riscv32imc-esp-espidf` and MCU=esp32c3
+# in the environment (it overrides the value below).
+# It is built for size: its stacks are sized from what each thread was seen
+# to use, and the release profile's opt-level 3 inlines more (this flag comes
+# after the profile's and wins).
+[target.riscv32imc-esp-espidf]
+linker = "ldproxy"
+rustflags = ["--cfg", "espidf_time64", "-C", "opt-level=s"]
+
+[unstable]
+build-std = ["std", "panic_abort"]
+
+[env]
+MCU = "esp32s3"
+# ESP-IDF is downloaded by esp-idf-sys into .embuild/ on first build.
+ESP_IDF_VERSION = "v5.5.5"
+# Keep the toolchain download inside the project (no ~/.espressif pollution).
+ESP_IDF_TOOLS_INSTALL_DIR = "workspace"

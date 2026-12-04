@@ -1,0 +1,68 @@
+name: esp
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+env:
+  ESP_TOOLCHAIN_VERSION: "1.97.0.0"
+  ESPUP_VERSION: "v0.17.1"
+
+jobs:
+  # tailnet-esp needs ESP-IDF: it is built through the smallest firmware
+  # that uses it.
+  example:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: ESP-IDF prerequisites
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y git wget flex bison gperf python3 python3-pip python3-venv \
+            cmake ninja-build ccache libffi-dev libssl-dev dfu-util libusb-1.0-0
+
+      - name: Cache Rust esp toolchain and ldproxy
+        id: cache-toolchain
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.rustup/toolchains/esp
+            ~/.cargo/bin/ldproxy
+          key: esp-toolchain-${{ env.ESP_TOOLCHAIN_VERSION }}-${{ env.ESPUP_VERSION }}
+
+      # espup installs the `esp` rustup toolchain (Xtensa-enabled rustc) and
+      # its gcc. The export script it writes is deliberately NOT sourced:
+      # esp-idf-sys downloads the gcc that matches the pinned ESP-IDF itself, and
+      # a different Xtensa gcc first on PATH makes the link fail on libnosys.
+      - name: Install esp toolchain
+        if: steps.cache-toolchain.outputs.cache-hit != 'true'
+        run: |
+          curl -L "https://github.com/esp-rs/espup/releases/download/${ESPUP_VERSION}/espup-x86_64-unknown-linux-gnu" -o /tmp/espup
+          chmod +x /tmp/espup
+          /tmp/espup install --targets esp32s3 --toolchain-version "$ESP_TOOLCHAIN_VERSION" --export-file /tmp/export-esp.sh
+          cargo install ldproxy --locked
+
+      - name: Cache ESP-IDF and build directory
+        uses: actions/cache@v4
+        with:
+          path: |
+            examples/esp/.embuild
+            examples/esp/target
+          # The ESP-IDF build directory records absolute paths, so the cache
+          # is keyed on the repository name as well (a rename changes the path).
+          key: esp-${{ github.event.repository.name }}-${{ hashFiles('examples/esp/Cargo.lock', 'examples/esp/sdkconfig.defaults', 'examples/esp/.cargo/config.toml', 'examples/esp/build.rs') }}
+          restore-keys: esp-${{ github.event.repository.name }}-
+
+      - name: Format
+        run: |
+          rustfmt +esp --edition 2021 --check crates/tailnet-esp/src/*.rs crates/tailnet-esp/build.rs examples/esp/src/*.rs
+
+      - name: Build
+        working-directory: examples/esp
+        run: cargo build --release
+
+      - name: Stack realignment check
+        run: tools/check-stack-realign.sh examples/esp/target/xtensa-esp32s3-espidf/release/tailnet-esp-example

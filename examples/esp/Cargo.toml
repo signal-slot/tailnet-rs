@@ -1,0 +1,31 @@
+[package]
+name = "tailnet-esp-example"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "The smallest firmware on tailnet-esp: an ESP32-S3 that joins a tailnet and echoes what it is sent on TCP port 7"
+rust-version = "1.77"
+
+[[bin]]
+name = "tailnet-esp-example"
+harness = false
+
+[profile.release]
+opt-level = "s"
+debug = true
+
+[dependencies]
+esp-idf-svc = { version = "0.53", features = ["std", "alloc", "binstart", "critical-section"] }
+esp-idf-sys = "0.38"
+tsnode = { path = "../../crates/tsnode" }
+tailnet-esp = { path = "../../crates/tailnet-esp" }
+log = "0.4"
+anyhow = "1"
+
+[build-dependencies]
+embuild = "0.33"
+
+[package.metadata.esp-idf-sys]
+esp_idf_tools_install_dir = "workspace"
+esp_idf_sdkconfig_defaults = ["sdkconfig.defaults"]

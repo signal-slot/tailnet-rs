@@ -1,0 +1,6 @@
+/target
+/examples/esp/target
+/examples/esp/.embuild
+/examples/esp/sdkconfig
+/examples/esp/sdkconfig.old
+hostnode-state.json
