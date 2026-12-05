@@ -65,4 +65,5 @@ jobs:
         run: cargo build --release
 
       - name: Stack realignment check
-        run: tools/check-stack-realign.sh examples/esp/target/xtensa-esp32s3-espidf/release/tailnet-esp-example
+        working-directory: examples/esp
+        run: ../../tools/check-stack-realign.sh target/xtensa-esp32s3-espidf/release/tailnet-esp-example

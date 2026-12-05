@@ -31,10 +31,14 @@ tsnode is split into these modules.
 
 ## Using it
 
-A firmware depends on the crates by git, pinned to a commit:
+A firmware depends on the crates from crates.io, or by git, pinned to a commit:
 
 ```toml
 [dependencies]
+tsnode = "0.1"
+tailnet-shell = "0.1"
+tailnet-esp = "0.1"
+# or
 tsnode = { git = "https://github.com/signal-slot/tailnet-rs", rev = "..." }
 tailnet-shell = { git = "https://github.com/signal-slot/tailnet-rs", rev = "..." }
 tailnet-esp = { git = "https://github.com/signal-slot/tailnet-rs", rev = "..." }

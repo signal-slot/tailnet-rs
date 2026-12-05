@@ -9,7 +9,8 @@
 # the wrong place, and the thread returns to a garbage address. This crashed
 # the ESP32-S3 about once in 100 bridge connections.
 #
-# Usage: tools/check-stack-realign.sh <elf>
+# Usage, from the firmware's directory (where .embuild is):
+#   path/to/check-stack-realign.sh <elf>
 set -eu
 
 elf=${1:?usage: $0 <elf>}

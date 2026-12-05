@@ -3,7 +3,11 @@ name = "tsnode"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-description = "Minimal userspace Tailscale node: ts2021 control client, WireGuard, DERP, disco and a smoltcp netstack, for std targets including ESP-IDF"
+repository.workspace = true
+readme = "../../README.md"
+keywords = ["tailscale", "wireguard", "embedded", "no-std", "vpn"]
+categories = ["network-programming", "embedded", "no-std"]
+description = "Minimal userspace Tailscale node: ts2021 control client, WireGuard, DERP, disco and a smoltcp netstack, as state machines without I/O (alloc only) and drivers for std targets including ESP-IDF"
 
 [dependencies]
 x25519-dalek = { version = "2.0", features = ["static_secrets"] }

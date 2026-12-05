@@ -9,3 +9,4 @@ exclude = ["crates/tailnet-esp", "examples/esp"]
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
+repository = "https://github.com/signal-slot/tailnet-rs"
