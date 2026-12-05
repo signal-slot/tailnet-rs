@@ -1,16 +1,16 @@
-//! `tailnet_shell::Platform` for the ESP32: wires the setup shell to Wi-Fi,
+//! `crate::shell::Platform` for the ESP32: wires the setup shell to Wi-Fi,
 //! NVS and the Tailscale node, and to the application ([`App`]).
 
-use crate::nvs_store::{self, NvsStore};
-use crate::reset::last_reset;
-use crate::thread::{small_ram, spawn_thread, spawner};
-use crate::tls::EspDialer;
-use crate::wifi::WifiManager;
+use crate::esp::nvs_store::{self, NvsStore};
+use crate::esp::reset::last_reset;
+use crate::esp::thread::{small_ram, spawn_thread, spawner};
+use crate::esp::tls::EspDialer;
+use crate::esp::wifi::WifiManager;
+use crate::node::{Node, NodeConfig, NodeState as TsState};
+use crate::shell::{ApInfo, NodeState, Platform, SavedConfig, StatusSnapshot};
 use esp_idf_svc::sys;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
-use tailnet_shell::{ApInfo, NodeState, Platform, SavedConfig, StatusSnapshot};
-use tsnode::node::{Node, NodeConfig, NodeState as TsState};
 
 /// What the device is for: its name, and its own part of the setup shell.
 /// Its settings live in the platform's store, under keys of its own.

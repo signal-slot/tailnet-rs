@@ -192,7 +192,9 @@ fn dechunk(raw: &[u8]) -> io::Result<Vec<u8>> {
 
 /// A simple request with no body.
 pub fn request(method: &str, path: &str, host: &str, extra_headers: &[(&str, &str)]) -> Vec<u8> {
-    let mut s = format!("{method} {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: tsnode/0.1\r\n");
+    let version = env!("CARGO_PKG_VERSION");
+    let mut s =
+        format!("{method} {path} HTTP/1.1\r\nHost: {host}\r\nUser-Agent: tailnet/{version}\r\n");
     for (k, v) in extra_headers {
         s.push_str(k);
         s.push_str(": ");

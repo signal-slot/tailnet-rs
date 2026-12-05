@@ -50,7 +50,7 @@ impl Default for NodeConfig {
         NodeConfig {
             control_url: "https://controlplane.tailscale.com".into(),
             auth_key: None,
-            hostname: "tsnode".into(),
+            hostname: "tailnet".into(),
             version: env!("CARGO_PKG_VERSION").into(),
             udp_port: 41641,
             local_ip: None,

@@ -1,6 +1,7 @@
 //! `Console` implementations: UART0 (shared with the log output) and the
 //! ESP32-S3 USB Serial/JTAG port used as the Setup Mode console.
 
+use crate::shell::Console;
 use anyhow::Result;
 use esp_idf_svc::hal::delay::TickType;
 use esp_idf_svc::hal::uart::UartDriver;
@@ -9,7 +10,6 @@ use esp_idf_svc::hal::usb_serial::{
 };
 use log::info;
 use std::time::Duration;
-use tailnet_shell::Console;
 
 /// UART0 through the UART driver (logs keep using the VFS console path on
 /// the same pins; interleaving is acceptable for a debug port).
@@ -54,8 +54,8 @@ impl UsbSerialConsole {
             d_minus,
             d_plus,
             &Config::new()
-                .rx_buffer_size(crate::thread::small_ram(1024, 512))
-                .tx_buffer_size(crate::thread::small_ram(2048, 1024)),
+                .rx_buffer_size(crate::esp::thread::small_ram(1024, 512))
+                .tx_buffer_size(crate::esp::thread::small_ram(2048, 1024)),
         )?;
         // Discard anything left in the receive path from the ROM bootloader.
         let mut junk = [0u8; 64];

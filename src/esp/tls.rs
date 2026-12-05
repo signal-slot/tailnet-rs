@@ -1,12 +1,12 @@
-//! `tsnode::net::Dialer` for ESP-IDF: plain TCP via std, TLS via `esp_tls`
+//! `crate::net::Dialer` for ESP-IDF: plain TCP via std, TLS via `esp_tls`
 //! (mbedTLS with the built-in certificate bundle).
 
+use crate::net::{connect_tcp, Conn, Dialer, DIAL_TIMEOUT};
 use esp_idf_svc::sys;
 use esp_idf_svc::tls::{Config, EspTls, InternalSocket};
 use std::io::{self, Read, Write};
 use std::net::IpAddr;
 use std::time::Duration;
-use tsnode::net::{connect_tcp, Conn, Dialer, DIAL_TIMEOUT};
 
 pub struct EspDialer;
 

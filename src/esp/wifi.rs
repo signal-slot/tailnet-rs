@@ -1,6 +1,7 @@
 //! Wi-Fi station: scanning, connecting to the strongest known network,
 //! automatic reconnection.
 
+use crate::shell::{ApInfo, WifiNetwork};
 use anyhow::Result;
 use esp_idf_svc::eventloop::{EspSubscription, EspSystemEventLoop, System};
 use esp_idf_svc::hal::modem::Modem;
@@ -11,7 +12,6 @@ use std::net::Ipv4Addr;
 use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
-use tailnet_shell::{ApInfo, WifiNetwork};
 
 /// Disconnect events since the last `connect` call, and the reason code of
 /// the newest one (`wifi_err_reason_t`).
@@ -100,7 +100,7 @@ impl WifiManager {
             _events: Mutex::new(events),
         });
         let m = mgr.clone();
-        crate::thread::spawn_thread("wifi", 6 * 1024, false, Box::new(move || m.monitor()))?;
+        crate::esp::thread::spawn_thread("wifi", 6 * 1024, false, Box::new(move || m.monitor()))?;
         Ok(mgr)
     }
 

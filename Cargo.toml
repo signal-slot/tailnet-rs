@@ -1,12 +1,48 @@
-[workspace]
-resolver = "2"
-members = ["crates/tsnode", "crates/tailnet-shell", "tools/hostnode"]
-# tailnet-esp needs ESP-IDF and its toolchain: it is built by the firmware
-# that uses it, and checked here with examples/esp (see the README).
-exclude = ["crates/tailnet-esp", "examples/esp"]
-
-[workspace.package]
+[package]
+name = "tailnet"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/signal-slot/tailnet-rs"
+readme = "README.md"
+rust-version = "1.88"
+description = "A device that joins a Tailscale network by itself: the node (ts2021 control, WireGuard, DERP, disco, smoltcp TCP), its setup shell, and an ESP32 (ESP-IDF) platform"
+keywords = ["tailscale", "wireguard", "embedded", "esp32", "no-std"]
+categories = ["network-programming", "embedded", "no-std"]
+exclude = [".github", "examples", "tools"]
+
+[dependencies]
+x25519-dalek = { version = "2.0", features = ["static_secrets"] }
+chacha20poly1305 = "0.10"
+blake2 = { version = "0.10", default-features = false }
+crypto_box = "0.9"
+getrandom = { version = "0.2", features = ["custom"] }
+serde = { version = "1", default-features = false, features = ["derive", "alloc"] }
+serde_json = { version = "1", default-features = false, features = ["alloc"] }
+base64 = { version = "0.22", default-features = false, features = ["alloc"] }
+hex = { version = "0.4", default-features = false, features = ["alloc"] }
+log = "0.4"
+smoltcp = { version = "0.13", default-features = false, features = ["alloc", "log", "medium-ip", "proto-ipv4", "proto-ipv6", "socket-tcp"] }
+esp-idf-svc = { version = "0.53", optional = true, features = ["std", "alloc", "critical-section"] }
+esp-idf-sys = { version = "0.38", optional = true }
+anyhow = { version = "1", optional = true }
+
+[build-dependencies]
+embuild = { version = "0.33", optional = true }
+
+[dev-dependencies]
+env_logger = "0.11"
+
+[features]
+default = ["std"]
+# The threads, sockets and system clock that drive the state machines.
+std = ["blake2/std", "crypto_box/std", "serde/std", "serde_json/std", "base64/std", "hex/std", "smoltcp/std"]
+# Smaller stacks and buffers, for a device with a few hundred kilobytes of
+# RAM in all (the ESP32-C3, the Raspberry Pi Pico 2 W).
+small-ram = []
+# An ESP32 under ESP-IDF (module `esp`); builds only for an ESP-IDF target.
+esp = ["std", "dep:esp-idf-svc", "dep:esp-idf-sys", "dep:anyhow", "dep:embuild"]
+
+[workspace]
+members = ["tools/hostnode"]
+exclude = ["examples/esp"]

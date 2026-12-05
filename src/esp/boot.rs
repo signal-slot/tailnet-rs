@@ -1,18 +1,18 @@
 //! The steps of a start that every application shares: the boot mode, the
 //! network, the shells, and the loop that watches over the rest.
 
-use crate::button::Button;
-use crate::console::UsbSerialConsole;
-use crate::nvs_store::{self, NvsStore};
-use crate::platform::{App, EspPlatform};
-use crate::reset::last_reset;
-use crate::thread::{small_ram, spawn_thread};
+use crate::esp::button::Button;
+use crate::esp::console::UsbSerialConsole;
+use crate::esp::nvs_store::{self, NvsStore};
+use crate::esp::platform::{App, EspPlatform};
+use crate::esp::reset::last_reset;
+use crate::esp::thread::{small_ram, spawn_thread};
+use crate::shell::{Console, Platform, SavedConfig, Shell};
 use anyhow::{Context, Result};
 use esp_idf_svc::log::EspLogger;
 use log::{info, warn};
 use std::sync::Arc;
 use std::time::Duration;
-use tailnet_shell::{Console, Platform, SavedConfig, Shell};
 
 /// The first thing in `main`: the IDF's patches, the logger, and why the
 /// chip started.

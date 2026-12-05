@@ -1,14 +1,14 @@
 [package]
-name = "tailnet-esp-example"
+name = "esp-echo"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
 publish = false
-description = "The smallest firmware on tailnet-esp: an ESP32-S3 that joins a tailnet and echoes what it is sent on TCP port 7"
-rust-version = "1.77"
+description = "The smallest firmware on tailnet (feature esp): an ESP32-S3 that joins a tailnet and echoes what it is sent on TCP port 7"
+rust-version = "1.88"
 
 [[bin]]
-name = "tailnet-esp-example"
+name = "esp-echo"
 harness = false
 
 [profile.release]
@@ -18,8 +18,7 @@ debug = true
 [dependencies]
 esp-idf-svc = { version = "0.53", features = ["std", "alloc", "binstart", "critical-section"] }
 esp-idf-sys = "0.38"
-tsnode = { path = "../../crates/tsnode" }
-tailnet-esp = { path = "../../crates/tailnet-esp" }
+tailnet = { path = "../..", features = ["esp"] }
 log = "0.4"
 anyhow = "1"
 

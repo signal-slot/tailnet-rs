@@ -4,7 +4,7 @@ use std::io::{self, Read, Write};
 use std::net::{IpAddr, TcpStream};
 use std::sync::Arc;
 use std::time::Duration;
-use tsnode::net::{connect_tcp, Conn, Dialer, DIAL_TIMEOUT};
+use tailnet::net::{connect_tcp, Conn, Dialer, DIAL_TIMEOUT};
 
 pub struct HostDialer {
     tls_config: Arc<rustls::ClientConfig>,

@@ -13,12 +13,12 @@ jobs:
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: clippy, rustfmt
-          # A target without std (the Raspberry Pi Pico 2's): tsnode's state
+          # A target without std (the Raspberry Pi Pico 2's): the node's state
           # machines and the shell must build there.
           targets: thumbv8m.main-none-eabihf
       - uses: Swatinem/rust-cache@v2
       - run: cargo fmt --all --check
       - run: cargo clippy --workspace --all-targets -- -D warnings
-      - run: cargo clippy -p tsnode --no-default-features --target thumbv8m.main-none-eabihf -- -D warnings
-      - run: cargo clippy -p tailnet-shell --target thumbv8m.main-none-eabihf -- -D warnings
+      - run: cargo clippy -p tailnet --no-default-features --target thumbv8m.main-none-eabihf -- -D warnings
+      - run: cargo clippy -p tailnet --no-default-features --features small-ram --target thumbv8m.main-none-eabihf -- -D warnings
       - run: cargo test --workspace

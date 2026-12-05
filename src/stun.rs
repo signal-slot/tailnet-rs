@@ -11,7 +11,7 @@ const ATTR_XOR_MAPPED_ADDRESS_ALT: u16 = 0x8020;
 const ATTR_SOFTWARE: u16 = 0x8022;
 const ATTR_FINGERPRINT: u16 = 0x8028;
 const HEADER_LEN: usize = 20;
-const SOFTWARE: &[u8] = b"tsnode";
+const SOFTWARE: &[u8] = b"tailnet";
 
 pub type TxId = [u8; 12];
 

@@ -1,4 +1,4 @@
-//! Host-side harness for the `tsnode` stack.
+//! Host-side harness for the `tailnet` stack.
 //!
 //! Subcommands:
 //!   probe-control [URL]
@@ -13,11 +13,11 @@ use std::collections::HashMap;
 use std::io::Write;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
-use tsnode::control::ControlClient;
-use tsnode::keys::{fmt_node_pub, KeyPair};
-use tsnode::node::{Node, NodeConfig, NodeState, Store};
-use tsnode::types::hostinfo;
-use tsnode::types::*;
+use tailnet::control::ControlClient;
+use tailnet::keys::{fmt_node_pub, KeyPair};
+use tailnet::node::{Node, NodeConfig, NodeState, Store};
+use tailnet::types::hostinfo;
+use tailnet::types::*;
 
 fn main() {
     env_logger::Builder::from_env(env_logger::Env::default().default_filter_or("info")).init();
@@ -48,7 +48,7 @@ fn probe_control(url: &str) {
         auth: None,
         expiry: ZERO_TIME.into(),
         followup: String::new(),
-        hostinfo: hostinfo("tsnode-probe", env!("CARGO_PKG_VERSION"), 0),
+        hostinfo: hostinfo("tailnet-probe", env!("CARGO_PKG_VERSION"), 0),
         ephemeral: false,
     };
     match client.register(&req) {

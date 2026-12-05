@@ -224,7 +224,7 @@ impl H2Session {
             (":scheme", "https"),
             (":authority", self.authority.as_str()),
             (":path", path),
-            ("user-agent", "tsnode/0.1"),
+            ("user-agent", concat!("tailnet/", env!("CARGO_PKG_VERSION"))),
         ] {
             hpack::encode_literal(&mut block, k.as_bytes(), v.as_bytes());
         }

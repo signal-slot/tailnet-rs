@@ -7,10 +7,6 @@
 //! own commands ([`Platform::app_command`]), its lines of `status`
 //! ([`StatusSnapshot::app`]) and its settings ([`Platform::app_config`]).
 
-#![cfg_attr(not(test), no_std)]
-
-extern crate alloc;
-
 use alloc::format;
 use alloc::string::{String, ToString};
 use alloc::vec::Vec;

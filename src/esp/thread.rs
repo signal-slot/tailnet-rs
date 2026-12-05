@@ -1,7 +1,7 @@
 //! Threads: where their stacks are, and what they are called.
 
+use crate::net::Spawner;
 use std::sync::{Arc, Mutex};
-use tsnode::net::Spawner;
 
 /// Thread spawner that puts the stacks of network worker threads in PSRAM.
 /// Threads that may write flash (NVS) must keep internal-RAM stacks because

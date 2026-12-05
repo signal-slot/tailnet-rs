@@ -515,7 +515,7 @@ pub mod peer_stream {
 /// Builds the `Hostinfo` we advertise.
 pub fn hostinfo(hostname: &str, version: &str, preferred_derp: i32) -> Hostinfo {
     Hostinfo {
-        ipn_version: format!("tsnode-{version}"),
+        ipn_version: format!("tailnet-{version}"),
         os: "linux".into(),
         os_version: "esp-idf".into(),
         distro: "esp-idf".into(),

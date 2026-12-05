@@ -11,8 +11,8 @@ env:
   ESPUP_VERSION: "v0.17.1"
 
 jobs:
-  # tailnet-esp needs ESP-IDF: it is built through the smallest firmware
-  # that uses it.
+  # The feature esp needs ESP-IDF: it is built through the smallest
+  # firmware that uses it.
   example:
     runs-on: ubuntu-latest
     steps:
@@ -58,7 +58,7 @@ jobs:
 
       - name: Format
         run: |
-          rustfmt +esp --edition 2021 --check crates/tailnet-esp/src/*.rs crates/tailnet-esp/build.rs examples/esp/src/*.rs
+          rustfmt +esp --edition 2021 --check src/esp/*.rs build.rs examples/esp/src/*.rs
 
       - name: Build
         working-directory: examples/esp
@@ -66,4 +66,4 @@ jobs:
 
       - name: Stack realignment check
         working-directory: examples/esp
-        run: ../../tools/check-stack-realign.sh target/xtensa-esp32s3-espidf/release/tailnet-esp-example
+        run: ../../tools/check-stack-realign.sh target/xtensa-esp32s3-espidf/release/esp-echo

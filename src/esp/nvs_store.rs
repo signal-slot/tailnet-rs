@@ -1,13 +1,13 @@
 //! NVS-backed persistent storage: the node's identity (through
-//! `tsnode::node::Store`) and the configuration entered in the setup shell.
+//! `crate::node::Store`) and the configuration entered in the setup shell.
 //! An application keeps its own settings in the same store, under its own
 //! keys ([`get_parsed`], [`set_or_remove`]).
 
+use crate::node::Store;
+use crate::shell::{SavedConfig, WifiNetwork};
 use anyhow::Result;
 use esp_idf_svc::nvs::{EspNvs, EspNvsPartition, NvsDefault};
 use std::sync::Mutex;
-use tailnet_shell::{SavedConfig, WifiNetwork};
-use tsnode::node::Store;
 
 /// NVS strings can hold up to 4000 bytes; read with a buffer of that size so
 /// a long Wi-Fi list never fails to load (which would look like "unconfigured").
@@ -121,8 +121,8 @@ pub fn save_config(store: &dyn Store, cfg: &SavedConfig) -> std::io::Result<()> 
     store.set(K_HOST, &cfg.hostname)?;
     set_or_remove(store, K_AUTH, cfg.auth_key.as_deref())?;
     if identity_changed {
-        let _ = store.remove(tsnode::node::KEY_REGISTERED);
-        let _ = store.remove(tsnode::node::KEY_HOME_DERP);
+        let _ = store.remove(crate::node::KEY_REGISTERED);
+        let _ = store.remove(crate::node::KEY_HOME_DERP);
     }
     Ok(())
 }
@@ -142,7 +142,7 @@ pub fn set_or_remove(store: &dyn Store, key: &str, value: Option<&str>) -> std::
 }
 
 pub fn is_registered(store: &dyn Store) -> bool {
-    store.get(tsnode::node::KEY_REGISTERED).as_deref() == Some("1")
+    store.get(crate::node::KEY_REGISTERED).as_deref() == Some("1")
 }
 
 pub fn forget_auth_key(store: &dyn Store) -> std::io::Result<()> {
@@ -160,11 +160,11 @@ pub fn factory_reset(store: &dyn Store) -> std::io::Result<()> {
         K_NETS,
         K_AUTH,
         K_HOST,
-        tsnode::node::KEY_MACHINE,
-        tsnode::node::KEY_NODE,
-        tsnode::node::KEY_DISCO,
-        tsnode::node::KEY_REGISTERED,
-        tsnode::node::KEY_HOME_DERP,
+        crate::node::KEY_MACHINE,
+        crate::node::KEY_NODE,
+        crate::node::KEY_DISCO,
+        crate::node::KEY_REGISTERED,
+        crate::node::KEY_HOME_DERP,
     ] {
         let _ = store.remove(k);
     }

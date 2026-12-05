@@ -1,6 +1,6 @@
-//! The smallest firmware on tailnet-esp: an ESP32-S3 (a Seeed Studio XIAO
-//! ESP32S3) that joins a tailnet by itself and echoes what it is sent on TCP
-//! port 7.
+//! The smallest firmware on `tailnet` with the feature `esp`: an ESP32-S3
+//! (a Seeed Studio XIAO ESP32S3) that joins a tailnet by itself and echoes
+//! what it is sent on TCP port 7.
 //!
 //! Setup is in the shell on its USB port (`screen /dev/ttyACM0`): Wi-Fi, a
 //! hostname, the Tailscale login. After the reboot:
@@ -14,11 +14,11 @@ use esp_idf_svc::nvs::EspDefaultNvsPartition;
 use log::{info, warn};
 use std::sync::Arc;
 use std::time::Duration;
-use tailnet_esp::nvs_store::{self, NvsStore};
-use tailnet_esp::{boot, button, console, flash_mode, wifi, App, EspPlatform};
-use tsnode::node::Node;
+use tailnet::esp::nvs_store::{self, NvsStore};
+use tailnet::esp::{boot, button, console, flash_mode, wifi, App, EspPlatform};
+use tailnet::node::Node;
 
-const PRODUCT: &str = "tailnet-esp-example";
+const PRODUCT: &str = "esp-echo";
 const VERSION: &str = env!("CARGO_PKG_VERSION");
 const PORT: u16 = 7;
 
@@ -79,7 +79,7 @@ fn main() -> Result<()> {
 
     if !setup_mode {
         let node = platform.node().expect("node started in normal mode");
-        tailnet_esp::spawn_thread("echo", 8 * 1024, true, Box::new(move || echo(node)))
+        tailnet::esp::spawn_thread("echo", 8 * 1024, true, Box::new(move || echo(node)))
             .context("echo")?;
     }
 
